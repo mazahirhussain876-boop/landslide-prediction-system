@@ -203,7 +203,7 @@ Mirpur University of Science & Technology (MUST), Pakistan
 
 GitHub: [@mazahirhussain876-boop](https://github.com/mazahirhussain876-boop)
 
-LinkedIn: Add your LinkedIn profile URL.
+LinkedIn: [Add your LinkedIn profile URL](https://www.linkedin.com/in/mazahir-hussain-798507366).
 
 ---
 
