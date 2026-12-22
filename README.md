@@ -1,212 +1,134 @@
+<div align="center">
+
 # 🌍 AI-Based Landslide Risk Prediction System
 
-### Machine Learning | Random Forest | Python | Streamlit
+### Explore environmental factors with an interactive Streamlit app
 
-An interactive Machine Learning application designed to classify landslide risk levels using environmental and weather-related parameters. The project explores the relationship between temperature, humidity, precipitation, soil moisture, and elevation to predict potential landslide risk in the context of Gilgit-Baltistan, Pakistan.
+[![Python](https://img.shields.io/badge/Python-3.x-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![Streamlit](https://img.shields.io/badge/App-Streamlit-FF4B4B?logo=streamlit&logoColor=white)](https://streamlit.io/)
+[![scikit--learn](https://img.shields.io/badge/ML-scikit--learn-F7931E?logo=scikitlearn&logoColor=white)](https://scikit-learn.org/)
+[![Status](https://img.shields.io/badge/Status-Educational%20project-blueviolet)](#-important-limitations)
+
+[🚀 Run the app](#-get-started) · [🧠 How it works](#-how-it-works) · [📊 Explore visualizations](#-explore-the-visualizations) · [⚠️ Limitations](#-important-limitations)
+
+</div>
 
 ---
 
-## 📌 Project Overview
+## 👋 The idea
 
-Landslides are a significant natural hazard in mountainous regions such as Gilgit-Baltistan. Environmental conditions, including heavy rainfall, soil moisture, and elevation, can contribute to landslide risk.
+A small, interactive machine-learning project exploring how environmental conditions relate to landslide risk in mountainous regions such as Gilgit-Baltistan, Pakistan. Enter environmental values in the Streamlit interface to see the model's classification: **Low**, **Medium**, or **High** risk.
 
-This project uses a Random Forest Classifier to analyze environmental data and classify potential landslide risk into three categories:
+> **Please note:** These are model-generated classifications for educational exploration—not official warnings or validated safety guidance.
 
-- 🟢 Low Risk
-- 🟡 Medium Risk
-- 🔴 High Risk
+## ✨ Explore the project
 
-The system provides an interactive web interface built with Streamlit, allowing users to enter environmental values and receive a model-generated risk classification.
+- 🎛️ Adjust temperature, humidity, precipitation, soil moisture, and elevation in the app.
+- 🌲 Explore risk categories predicted by a Random Forest classifier.
+- 📈 View the included charts for risk distribution and environmental patterns.
+- 🧪 Inspect the dataset and Python scripts to see how the project is assembled.
 
-## 🎯 Project Objectives
+## 🚀 Get started
 
-- Explore Machine Learning applications in landslide risk prediction.
-- Analyze environmental factors associated with landslide risk.
-- Implement a Random Forest classification model.
-- Develop an interactive prediction interface using Streamlit.
-- Visualize environmental risk patterns and distributions.
-- Explore AI applications for disaster risk reduction.
+```bash
+git clone https://github.com/mazahirhussain876-boop/landslide-prediction-system.git
+cd landslide-prediction-system
+pip install pandas scikit-learn streamlit
+streamlit run app.py
+```
 
-## 🛠️ Technologies & Tools
+Streamlit will print a local URL to open in your browser. The app trains its model from the included dataset when it runs.
 
-| Technology | Purpose |
+## 🧠 How it works
+
+The project uses a **Random Forest Classifier** to map five environmental inputs to a landslide-risk category.
+
+| Input | Unit |
 |---|---|
-| Python | Core programming language |
-| Pandas | Data loading and processing |
-| Scikit-learn | Machine Learning model |
-| Random Forest | Classification algorithm |
-| Streamlit | Interactive web application |
-| Matplotlib / Seaborn | Data visualization (if used in graph generation) |
-| CSV | Dataset storage |
+| Temperature | °C |
+| Humidity | % |
+| Precipitation | mm |
+| Soil moisture | % |
+| Elevation | m |
 
-## 🧠 Machine Learning Methodology
+The `model.py` script splits the data into training and testing sets (80/20), uses 100 estimators, and sets `random_state=42` for the evaluation split. It reports an accuracy score when run; no benchmark result is claimed here.
 
-The project uses a Random Forest Classifier with 100 estimators.
-
-### Input Features
-
-The model uses five environmental parameters:
-
-1. Temperature (°C)
-2. Humidity (%)
-3. Precipitation (mm)
-4. Soil Moisture (%)
-5. Elevation (m)
-
-### Target Variable
-
-`Landslide Risk Prediction`
-
-### Model Training
-
-The model development process includes:
-
-1. Loading the dataset using Pandas.
-2. Selecting environmental input features.
-3. Separating input variables and target labels.
-4. Splitting the dataset into training and testing sets.
-5. Training a Random Forest Classifier.
-6. Evaluating predictions using Accuracy Score.
-
-**Training Configuration:**
-- Algorithm: Random Forest Classifier
-- Number of estimators: 100
-- Training data: 80%
-- Testing data: 20%
-- Random state: 42 (for the evaluation split in model.py)
-
-## 💻 Application Features
-
-- Interactive environmental input sliders.
-- Temperature selection.
-- Humidity selection.
-- Precipitation selection.
-- Soil moisture selection.
-- Elevation selection.
-- Machine Learning-based risk classification.
-- Risk-level notifications.
-- Simple and interactive Streamlit interface.
-
-### Prediction Categories
-
-| Prediction | Application Message |
-|---|---|
-| High | High Risk — Landslide likely! |
-| Medium | Medium Risk — Stay alert! |
-| Low | Low Risk — Model classified low risk |
-
-## 📊 Data Visualization
-
-The project includes the following visualization files:
-
-### 1. Risk Distribution
-![Risk Distribution](graph1_risk_distribution.png)
-
-### 2. Rainfall vs Risk Analysis
-![Rainfall Risk](graph2_rainfall_risk.png)
-
-### 3. Elevation vs Risk Analysis
-![Elevation Risk](graph3_elevation_risk.png)
-
-### 4. Risk Analysis Heatmap
-![Risk Heatmap](graph4_heatmap.png)
-
-## 📁 Project Structure
+<details>
+<summary>🔎 Peek at the repository layout</summary>
 
 ```text
 landslide-prediction-system/
-│
 ├── app.py
 ├── model.py
 ├── data_collection.py
 ├── graphs.py
-│
 ├── regenerated_landslide_risk_dataset.csv
-│
 ├── graph1_risk_distribution.png
 ├── graph2_rainfall_risk.png
 ├── graph3_elevation_risk.png
-├── graph4_heatmap.png
-│
-└── README.md
+└── graph4_heatmap.png
 ```
 
-## ⚙️ Installation & Setup
+</details>
 
-### Step 1: Clone the Repository
+## 📊 Explore the visualizations
 
-```bash
-git clone https://github.com/mazahirhussain876-boop/landslide-prediction-system.git
-```
+<details open>
+<summary>📍 Risk distribution</summary>
 
-### Step 2: Navigate to the Project Directory
+![Risk distribution chart](graph1_risk_distribution.png)
 
-```bash
-cd landslide-prediction-system
-```
+</details>
 
-### Step 3: Install Dependencies
+<details>
+<summary>🌧️ Rainfall and risk</summary>
 
-```bash
-pip install pandas scikit-learn streamlit
-```
+![Rainfall versus risk chart](graph2_rainfall_risk.png)
 
-### Step 4: Run the Application
+</details>
 
-```bash
-streamlit run app.py
-```
+<details>
+<summary>⛰️ Elevation and risk</summary>
 
-The application will open in your browser.
+![Elevation versus risk chart](graph3_elevation_risk.png)
 
-## 🔬 Model Evaluation
+</details>
 
-The separate `model.py` script evaluates the classifier using:
+<details>
+<summary>🗺️ Risk analysis heatmap</summary>
 
-- Train-test split
-- Accuracy Score
+![Risk analysis heatmap](graph4_heatmap.png)
 
-The actual accuracy percentage should be obtained by running `model.py` on the included dataset. No numerical performance result is claimed here.
+</details>
 
-## ⚠️ Limitations
+## ⚠️ Important limitations
 
 - Predictions depend on the quality and representativeness of the available dataset.
-- The application uses manually entered environmental values rather than live weather or sensor data.
-- The model is trained from the dataset when the Streamlit application runs.
-- The model has not been established as a validated operational landslide early-warning system.
-- A low-risk prediction does not guarantee safety.
+- Inputs are entered manually; the app does not use live weather or sensor feeds.
+- The model is not validated as an operational landslide early-warning system.
+- A low-risk prediction does **not** guarantee safety. Follow official local guidance and warnings.
 
-This project is intended for educational and research purposes, not as a replacement for official disaster-management warnings or professional geological assessments.
+This project is for educational and research purposes. It is not a substitute for professional geological assessment or official disaster-management advice.
 
-## 🚀 Future Improvements
+## 🔭 Ideas for future work
 
-- Integration with real-time weather APIs.
-- Incorporation of historical landslide records.
-- Geographic information system (GIS) integration.
-- More comprehensive model evaluation.
-- Model persistence and optimized deployment.
-- Interactive risk maps for mountainous regions.
-- Integration with additional environmental and geological parameters.
+- Connect to real-time weather data and historical landslide records.
+- Explore geographic information systems and interactive risk maps.
+- Improve model evaluation with more representative data and suitable metrics.
+- Optimize model persistence and deployment.
 
-## 🎓 Academic & Research Focus
+## 👨‍💻 About
 
-This project explores the application of Artificial Intelligence and Machine Learning to environmental risk analysis, with particular interest in landslide-prone mountainous regions of Gilgit-Baltistan, Pakistan.
+Created by **Mazahir Hussain**, a BS Artificial Intelligence student at Mirpur University of Science & Technology (MUST), Pakistan.
 
-It reflects an interest in using intelligent systems to support disaster risk reduction and future early-warning research.
-
-## 👨‍💻 Author
-
-**Mazahir Hussain**
-
-BS Artificial Intelligence Student  
-Mirpur University of Science & Technology (MUST), Pakistan
-
-GitHub: [@mazahirhussain876-boop](https://github.com/mazahirhussain876-boop)
-
-LinkedIn: [Add your LinkedIn profile URL](https://www.linkedin.com/in/mazahir-hussain-798507366).
+[GitHub profile](https://github.com/mazahirhussain876-boop) · [LinkedIn](https://www.linkedin.com/in/mazahir-hussain-798507366)
 
 ---
 
-⭐ If you find this project interesting, consider giving it a star!
+<div align="center">
 
-**Turning ideas into intelligent solutions through Artificial Intelligence.**
+⭐ If this educational project is useful or interesting, consider giving it a star.
+
+[Back to top](#-ai-based-landslide-risk-prediction-system)
+
+</div>
